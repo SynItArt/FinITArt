@@ -51,6 +51,26 @@ blockquote{ margin:14px 0; padding:10px 16px; border-left:4px solid var(--hw-nav
              padding:14px 26px; border-radius:8px; font-size:19px;
              font-weight:700; text-decoration:none; margin-top:6px; }
 @media (prefers-color-scheme: dark){ .hw-cta-btn{ color:#101418; } }
+
+/* v2 독자편집: 그림·체크리스트·FAQ */
+.hw-fig{ margin:26px 0; }
+.hw-fig img, .hw-fig svg{ display:block; width:100%; height:auto; max-width:560px; margin:0 auto; border-radius:12px; }
+.hw-fig figcaption{ font-size:15px; color:#5A6472; margin-top:8px; text-align:center; }
+.hw-who{ border:2px solid var(--hw-navy); border-radius:10px; padding:12px 18px; margin:18px 0; }
+.hw-who p{ margin:0 0 6px; font-weight:700; }
+.hw-who ul{ margin:0; padding-left:22px; }
+.hw-check{ list-style:none; padding-left:0; }
+.hw-check li{ margin:8px 0; padding-left:34px; position:relative; }
+.hw-check li::before{ content:"☐"; position:absolute; left:4px; top:-1px; font-size:22px; color:var(--hw-navy); }
+details.hw-faq{ border:1px solid var(--line); border-radius:8px; padding:10px 16px; margin:10px 0; background:var(--bg); }
+details.hw-faq summary{ font-weight:700; cursor:pointer; }
+.hw-tip{ background:var(--box); border-left:6px solid var(--hw-gold); border-radius:8px; padding:12px 16px; margin:18px 0; }
+svg .t{ fill:var(--fg); font-family:"Malgun Gothic","Noto Sans KR",sans-serif; }
+svg .tb{ fill:var(--bg); font-family:"Malgun Gothic","Noto Sans KR",sans-serif; font-weight:700; }
+svg .bx{ fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+svg .nv{ fill:var(--hw-navy); } svg .gd{ fill:var(--hw-gold); }
+svg .nvs{ stroke:var(--hw-navy); } svg .gds{ stroke:var(--hw-gold); }
+@media (prefers-color-scheme: dark){ .hw-fig figcaption{ color:#AEB7C2; } }
 </style>
 </head>
 <body data-law="off" data-season="off" data-tool="blog-lump-sum-and-spouse-deduction">
@@ -65,17 +85,67 @@ blockquote{ margin:14px 0; padding:10px 16px; border-left:4px solid var(--hw-nav
     <p class="hw-lead">배우자와 자녀가 함께 상속받으면 <strong>일괄공제 5억 원 + 배우자 상속공제 최소 5억 원</strong>,
        합계 10억 원을 상속세 과세가액에서 뺄 수 있습니다. 그래서 과세가액이 10억 원 이하면 세금이 0원이 되는 경우가 많습니다.
        배우자가 없으면 기본은 <strong>5억 원</strong>입니다.</p>
+
+    <div class="hw-who">
+      <p>이런 분이 읽으면 좋습니다</p>
+      <ul>
+        <li>“우리 집은 10억 안 되니 상속세 없다”고 들은 가족</li>
+        <li>어머니(배우자) 몫을 얼마로 정할지 상속재산 분할을 앞둔 분</li>
+        <li>부모님 중 한 분이 이미 돌아가셔서 공제가 얼마인지 궁금한 분</li>
+      </ul>
+    </div>
+
+    <figure class="hw-fig">
+      <img src="/img/toon/11_inherit_now/cut1.webp" alt="4컷 카툰 1컷(AI로 만든 이미지, 이야기 속 가족): 어머니 49재를 마친 시골집에서 성호와 두 형이 유품 상자 앞에 앉아, 집은 어떻게 하지라는 물음에 먼저 등기부부터 보자고 말합니다." width="1200" height="825" loading="lazy" decoding="async">
+      <figcaption>AI로 만든 이미지 · 이야기 속 가족입니다 — 나누기 전에, 얼마인지부터 확인합니다.</figcaption>
+    </figure>
+
     <blockquote>상속세 및 증여세법 제21조 제1항 — 상속인이나 수유자는 제18조(기초공제 2억 원)와 제20조 제1항에 따른 공제액을 합친 금액과 5억 원 중 큰 금액으로 공제받을 수 있다. 다만, 신고가 없는 경우에는 5억 원을 공제한다.<br>
        같은 법 제19조 제4항 — 배우자가 실제 상속받은 금액이 없거나 상속받은 금액이 5억 원 미만이면 5억 원을 공제한다.</blockquote>
 
+    <figure class="hw-fig">
+      <svg viewBox="0 0 360 470" role="img" aria-labelledby="f2t f2d" xmlns="http://www.w3.org/2000/svg">
+<title id="f2t">과세가액 10억 원일 때 배우자 유무에 따른 공제와 과세표준</title>
+<desc id="f2d">배우자와 자녀가 있으면 일괄공제 5억과 배우자공제 5억으로 과세표준 0원. 배우자가 없으면 일괄공제 5억만 빠져 과세표준 5억, 세금 약 8,730만 원.</desc>
+<text x="180" y="26" text-anchor="middle" class="t" font-size="19" font-weight="700">과세가액 10억 원, 공제 후 남는 것</text>
+<text x="20" y="66" class="t" font-size="17" font-weight="700">A. 배우자 + 자녀</text>
+<rect x="20" y="78" width="320" height="34" rx="6" class="bx"/><text x="30" y="101" class="t" font-size="15">과세가액 10억 원</text>
+<rect x="20" y="120" width="160" height="40" rx="6" class="nv"/><text x="30" y="146" class="tb" font-size="15">일괄공제 5억</text>
+<rect x="180" y="120" width="160" height="40" rx="6" class="gd"/><text x="190" y="146" class="tb" font-size="15">배우자공제 5억↑</text>
+<text x="20" y="190" class="t" font-size="18" font-weight="700">→ 과세표준 0원 · 세금 0원</text>
+<line x1="20" y1="214" x2="340" y2="214" stroke="var(--line)" stroke-width="2"/>
+<text x="20" y="248" class="t" font-size="17" font-weight="700">B. 자녀만 (배우자 없음)</text>
+<rect x="20" y="260" width="320" height="34" rx="6" class="bx"/><text x="30" y="283" class="t" font-size="15">과세가액 10억 원</text>
+<rect x="20" y="302" width="160" height="40" rx="6" class="nv"/><text x="30" y="328" class="tb" font-size="15">일괄공제 5억</text>
+<rect x="180" y="302" width="160" height="40" rx="6" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="6 4"/><text x="190" y="328" class="t" font-size="15">남는 5억</text>
+<text x="20" y="374" class="t" font-size="18" font-weight="700">→ 과세표준 5억 원</text>
+<text x="20" y="400" class="t" font-size="16">산출세액 9,000만 원</text>
+<text x="20" y="424" class="t" font-size="16">기한 내 신고 3% 공제 후</text>
+<text x="20" y="452" class="t" font-size="18" font-weight="700">≈ 8,730만 원</text>
+</svg>
+      <figcaption>그림 1. 같은 10억 원이라도 배우자 유무에 따라 세금이 갈립니다 (상증법 제19조·제21조·제26조·제69조)</figcaption>
+    </figure>
+
     <h2>일괄공제 5억은 어떻게 나오나요</h2>
     <p>기초공제 2억 원에 자녀 1명당 5천만 원, 미성년자·65세 이상·장애인 공제 같은 “그 밖의 인적공제”를 더한 금액과 5억 원 중 큰 쪽을 고릅니다.
-       자녀가 2명이면 2억 + 1억 = 3억 원이므로 대부분 5억 원이 유리합니다.
+       자녀가 3명이어도 2억 + 1억 5천만 = 3억 5천만 원이므로 대부분 5억 원이 유리합니다.
        단, <strong>배우자가 혼자 상속받는 경우</strong>에는 일괄공제 5억 원을 쓸 수 없고 기초공제와 그 밖의 인적공제만 받습니다(제21조 제2항). 배우자공제는 이와 별도로 적용됩니다.</p>
+    <table>
+      <tr><th>가족 구성</th><th>기본 공제(최소)</th><th>근거</th></tr>
+      <tr><td>배우자 + 자녀</td><td><strong>10억 원</strong> (일괄 5억 + 배우자 5억)</td><td>제19조·제21조①</td></tr>
+      <tr><td>자녀만 (배우자 없음)</td><td><strong>5억 원</strong> (일괄공제)</td><td>제21조①</td></tr>
+      <tr><td>배우자 단독상속</td><td>기초 2억 + 그 밖의 인적공제 + 배우자공제</td><td>제21조②</td></tr>
+    </table>
 
     <h2>배우자공제는 “실제로 받은 만큼”입니다</h2>
     <p>배우자공제는 배우자가 실제 상속받은 금액을 기준으로, 법정상속분 등으로 계산한 한도와 <strong>30억 원</strong> 중 작은 금액까지 공제합니다(제19조 제1항).
-       5억 원을 넘게 공제받으려면 상속세 신고기한 다음 날부터 9개월 안에 배우자 몫을 나누고(등기 등 포함) 세무서에 신고해야 합니다(제19조 제2항).</p>
+       5억 원을 넘게 공제받으려면 상속세 신고기한 다음 날부터 9개월 안에 배우자 몫을 나누고(등기 등 포함) 세무서에 신고해야 합니다(제19조 제2항).
+       소송 등 부득이한 사유가 있으면 그 사유를 기한 안에 신고해 두고 6개월 안에 나누면 기한 안에 나눈 것으로 봅니다(제19조 제3항).</p>
+    <table>
+      <tr><th>예: 1월 15일 사망</th><th>날짜</th></tr>
+      <tr><td>상속세 신고·납부 기한 (사망한 달 말일부터 6개월)</td><td>7월 31일</td></tr>
+      <tr><td>배우자상속재산분할기한 (그다음 날부터 9개월)</td><td><strong>다음 해 4월 30일</strong></td></tr>
+    </table>
 
     <h2>예시: 과세가액 10억 원, 배우자와 자녀 2명</h2>
     <table>
@@ -83,9 +153,20 @@ blockquote{ margin:14px 0; padding:10px 16px; border-left:4px solid var(--hw-nav
       <tr><td>상속세 과세가액</td><td>10억 원</td><td>10억 원</td></tr>
       <tr><td>일괄공제</td><td>5억 원</td><td>5억 원</td></tr>
       <tr><td>배우자 상속공제(최소)</td><td>5억 원</td><td>—</td></tr>
-      <tr><td><strong>과세표준</strong></td><td><strong>0원</strong></td><td><strong>5억 원 → 세금 발생</strong></td></tr>
+      <tr><td><strong>과세표준</strong></td><td><strong>0원</strong></td><td><strong>5억 원</strong></td></tr>
+      <tr><td>산출세액 (1천만 원 + 1억 초과분 × 20%)</td><td>0원</td><td>9,000만 원</td></tr>
+      <tr><td>기한 내 신고 시 납부세액 (3% 공제)</td><td>0원</td><td><strong>약 8,730만 원</strong></td></tr>
     </table>
-    <p>예금 같은 순금융재산이 있으면 금융재산 상속공제(최대 2억 원, 제22조)가 더해질 수 있습니다. 신고 기한은 <a href="/blog/inheritance-tax-6months.html?src=body-deduction">상속세 신고 6개월 글</a>에 정리했습니다.</p>
+    <p>세율은 과세표준 1억 원 이하 10%, 5억 원 이하 20%, 10억 원 이하 30%, 30억 원 이하 40%, 30억 원 초과 50%입니다(제26조).
+       신고 기한은 <a href="/blog/inheritance-tax-6months.html?src=body-deduction">상속세 신고 6개월 글</a>에 정리했습니다.</p>
+
+    <h2>10억 위에 더해질 수 있는 공제</h2>
+    <table>
+      <tr><th>공제</th><th>내용</th><th>근거</th></tr>
+      <tr><td>금융재산 상속공제</td><td>순금융재산 2천만 원 이하 전액 · 2천만 원 초과는 20%와 2천만 원 중 큰 금액 · 최대 2억 원</td><td>제22조</td></tr>
+      <tr><td>동거주택 상속공제</td><td>10년 이상 함께 산 1세대 1주택을 동거한 자녀가 받으면 주택가액 100%, 최대 6억 원</td><td>제23조의2</td></tr>
+    </table>
+    <p class="hw-tip">신고하지 않은 타인 명의 금융재산은 금융재산공제에서 빠집니다(제22조 제2항). 동거주택공제는 동거 기간·무주택 요건이 까다로우니 요건부터 확인하세요.</p>
 
     <h2>세금이 0원이면 신고하지 않아도 되나요</h2>
     <p>신고를 하지 않아도 일괄공제 5억 원은 적용됩니다(제21조 제1항 단서). 하지만 배우자가 5억 원을 넘게 상속받아 그만큼 공제받으려면
@@ -94,10 +175,28 @@ blockquote{ margin:14px 0; padding:10px 16px; border-left:4px solid var(--hw-nav
 
     <h2>“10억 공식”이 깨지는 3가지</h2>
     <ol>
-      <li><strong>생전에 증여한 재산이 있을 때.</strong> 10년(상속인 아닌 사람은 5년) 안의 증여재산은 과세가액에 더해지고, 공제 한도는 오히려 그만큼 줄어듭니다(제13조, 제24조).</li>
-      <li><strong>배우자가 단독상속인일 때.</strong> 일괄공제 5억 원 대신 기초공제·인적공제만 적용되므로, 배우자공제를 더해도 합계가 10억 원에 못 미칠 수 있습니다.</li>
-      <li><strong>“자녀공제 5억”은 현행법이 아닙니다.</strong> 2024년 정부 개편안의 자녀공제 상향·최고세율 인하는 국회에서 부결돼 시행되지 않았습니다. 현행 자녀공제는 1명당 5천만 원입니다.</li>
+      <li><strong>생전에 증여한 재산이 있을 때.</strong> 10년(상속인 아닌 사람은 5년) 안의 증여재산은 과세가액에 더해지고, 공제 한도는 오히려 그만큼 줄어듭니다(제13조, 제24조).
+          자세한 계산은 <a href="/blog/prior-gift-10years.html?src=body-deduction">사전증여 10년 합산 글</a>을 보세요.</li>
+      <li><strong>배우자가 단독상속인일 때.</strong> 일괄공제 5억 원 대신 기초공제·인적공제만 적용됩니다. 특히 자녀가 상속을 포기해 배우자 혼자 남았다면 배우자공제 한도는 자녀가 포기하지 않았을 때의 법정상속분으로 계산하므로(제19조 제1항), 미리 세액을 계산해 보세요.</li>
+      <li><strong>“자녀공제 5억”은 현행법이 아닙니다.</strong> 2024년 정부 개편안의 자녀공제 상향·최고세율 인하는 국회에서 부결돼 시행되지 않았습니다. 현행 자녀공제는 1명당 5천만 원(제20조 제1항 제1호), 최고세율은 50%입니다.</li>
     </ol>
+
+    <h2>오늘 할 일 체크리스트</h2>
+    <ul class="hw-check">
+      <li>재산 목록 만들기: 부동산(시가)·예금·보험·차량 + 빚·장례비</li>
+      <li>10년 안에 상속인에게, 5년 안에 그 밖의 사람에게 준 증여 기록 모으기</li>
+      <li>신고기한(사망한 달 말일 + 6개월)과 배우자분할기한(+9개월) 달력에 적기</li>
+      <li>배우자 몫을 정해 등기까지 마칠 순서 정하기</li>
+      <li><a href="/calculator.html?src=body-deduction">상속세 계산기</a>로 대략 세액 확인 → 세무전문가 확인</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <details class="hw-faq"><summary>집값이 공시가격으로 8억이면 괜찮은 거죠?</summary>
+      <p>상속재산은 원칙적으로 시가로 평가합니다(제60조). 공시가격이 아니라 매매사례가액 등 시가가 기준이 될 수 있어, 실제 과세가액은 더 클 수 있습니다.</p></details>
+    <details class="hw-faq"><summary>배우자에게 많이 줄수록 무조건 좋은가요?</summary>
+      <p>이번 상속세는 줄 수 있지만, 배우자가 나중에 돌아가실 때 그 재산이 다시 상속됩니다. 두 번의 상속을 함께 놓고 몫을 정하는 것이 좋습니다.</p></details>
+    <details class="hw-faq"><summary>자녀공제가 5억으로 올랐다는 기사를 봤어요.</summary>
+      <p>2024년 개편안 내용으로, 국회에서 부결돼 시행되지 않았습니다. 현행은 자녀 1명당 5천만 원입니다(2026.1.2. 시행 법률 기준).</p></details>
 
     <p class="hw-disclaim">본 글은 상속세 및 증여세법(법률 제21065호, 2026.1.2. 시행) 기준의 일반적 안내이며,
        법률 판단은 변호사, 정확한 세액은 세무전문가 상담이 필요합니다.</p>
