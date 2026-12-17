@@ -14,7 +14,7 @@
   <!-- ── 진입 ── -->
   <url>
     <loc>https://finitart.com/</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -563,4 +563,8 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://finitart.com/all.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>
