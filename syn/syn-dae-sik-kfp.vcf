@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:신;대식;;;
+FN;CHARSET=UTF-8:신대식
+TEL;TYPE=CELL,VOICE:+82-10-2088-5383
+TEL;TYPE=WORK,FAX:0504-398-5383
+ORG;CHARSET=UTF-8:한국재무설계(주);법인지원본부
+TITLE;CHARSET=UTF-8:본부장 · FP
+EMAIL;TYPE=WORK,INTERNET:syn@synitart.com
+URL;TYPE=WORK:https://www.finitart.com/syn/?src=kfp
+ADR;TYPE=WORK;CHARSET=UTF-8:;;서울특별시 강남구 논현로106길 6 봉산빌딩 4층;;;;
+URL:https://www.koreafp.co.kr/
+NOTE;CHARSET=UTF-8:사람 × AI × 자격 / Syn Dae Sik
+END:VCARD
