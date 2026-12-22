@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- hw-pwa --><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1B3A6B"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="HeirWise">
-<title>Syn Dae Sik · FinitArt</title>
-<meta name="description" content="FinitArt 대표 Syn Dae Sik — 상속·증여, 받지 못한 돈. 사람 × AI × 자격.">
+<title>신대식 Syn Dae Sik · FinitArt</title>
+<meta name="description" content="FinitArt 대표 신대식(Syn Dae Sik) — 상속·증여, 받지 못한 돈. 사람 × AI × 자격.">
 <link rel="canonical" href="https://www.finitart.com/syn/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Syn Dae Sik · FinitArt">
+<meta property="og:title" content="신대식 Syn Dae Sik · FinitArt">
 <meta property="og:description" content="사람 × AI × 자격 — 연락처 저장, 이런 일 도와드립니다, 사무소">
 <meta property="og:url" content="https://www.finitart.com/syn/">
 <link rel="stylesheet" href="https://synitart.com/fonts/synitart-sans.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>try{if(new URLSearchParams(location.search).get('src')==='kfp')document.documentElement.classList.add('kfp')}catch(e){}</script>
 <style>
+.k{display:none!important}
+.kfp .k{display:revert!important}
+.kfp .f{display:none!important}
 :root{
   --bg:#0B1A16; --surface:#13261F; --text:#F5F7FA; --muted:#B9C8C2; --border:#2F4A40;
   --amber:#E9C46A; --on-accent:#0B1A16;
@@ -30,11 +34,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 .mark b{font-size:14px;letter-spacing:.2em;color:#E2E8F0}
 .mark span{font-size:16px;color:var(--muted)}
 h1{margin:32px 0 0;font-size:44px;line-height:1.15;font-weight:700;letter-spacing:.02em}
+.en{margin:4px 0 0;font-size:22px;color:var(--muted);letter-spacing:.06em}
+.lines{margin:18px 0 0;padding:0;list-style:none}
+.lines li{display:flex;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--border)}
+.k2{display:none!important}.kfp .k2{display:flex!important}
+.lines span{flex:0 0 52px;color:var(--muted);font-size:16px}
+.lines a{display:inline-flex;align-items:center;min-height:48px;font-size:20px;font-weight:700;text-underline-offset:5px;text-decoration-color:var(--amber)}
+.lines b{font-size:20px;font-weight:400}
+.news{margin:0;padding:0;list-style:none}
+.news li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.news li:last-child{border-bottom:0}
+.news b{color:var(--amber)}
 .rule{width:40px;height:2px;background:var(--amber);margin:16px 0 14px}
 .role{margin:0;color:var(--muted);font-size:18px;letter-spacing:.06em}
 .motto{margin:20px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em}
 .motto b{color:var(--amber);font-weight:700}
 .save{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;min-height:56px;padding:12px 20px;border-radius:12px;background:var(--amber);color:var(--on-accent);font-size:20px;font-weight:700;text-decoration:none}
+.apply{margin-top:12px;background:#F5F7FA}
 .save:hover{box-shadow:0 0 0 4px rgba(233,196,106,.3),0 0 36px rgba(233,196,106,.45)}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .quick a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--muted);border-radius:12px;text-decoration:none;font-size:16px;font-weight:700}
@@ -65,17 +81,27 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <body data-tool="명함페이지" data-law="off" data-season="off" data-chat="off">
 <header class="hero">
   <div class="wrap">
-    <p class="mark"><b>FinitArt</b><span>SynItArt 그룹</span></p>
-    <h1>Syn Dae Sik</h1>
+    <p class="mark f"><b>FinitArt</b><span>SynItArt 그룹</span></p>
+    <p class="mark k"><b style="letter-spacing:.04em;font-size:20px">한국재무설계(주)</b></p>
+    <h1>신대식</h1>
+    <p class="en">Syn Dae Sik</p>
     <div class="rule" aria-hidden="true"></div>
-    <p class="role">대표 · 금융 AI 코치</p>
+    <p class="role f">대표 · 금융 AI 코치</p>
+    <p class="role k">법인지원본부 본부장 · FP</p>
     <p class="motto">사람 <b>×</b> AI <b>×</b> 자격</p>
-    <a class="save" href="syn-dae-sik.vcf" download="Syn-Dae-Sik.vcf" data-ev="card_save">연락처 저장</a>
+    <a class="save" href="syn-dae-sik.vcf" download="Syn-Dae-Sik.vcf" data-ev="card_save" id="save">연락처 저장</a>
+    <a class="save apply" href="https://docs.google.com/forms/d/e/1FAIpQLSezdENyZWIfTjuFw0bzL9Mi_1FV6rkex1HXKddBg0VblZMlVg/viewform" rel="noopener" data-ev="card_coach_apply">AI Coaching 신청 · 무료 2시간</a>
     <nav class="quick" aria-label="바로 연락">
       <a href="tel:+821020885383" data-ev="card_call">전화</a>
-      <a href="mailto:itart@finitart.com" data-ev="card_mail">메일</a>
+      <a href="mailto:syn@synitart.com" data-ev="card_mail">메일</a>
       <a href="https://www.linkedin.com/in/syndaesik/" rel="noopener" data-ev="card_linkedin">LinkedIn</a>
     </nav>
+    <ul class="lines">
+      <li><span>휴대폰</span><a href="tel:+821020885383" data-ev="card_call">010-2088-5383</a></li>
+      <li><span>메일</span><a href="mailto:syn@synitart.com" data-ev="card_mail">syn@synitart.com</a></li>
+      <li><span>팩스</span><b>0504-398-5383</b></li>
+      <li class="k2"><span>회사</span><a href="https://www.koreafp.co.kr/" rel="noopener" data-ev="card_kfp">www.koreafp.co.kr</a></li>
+    </ul>
   </div>
 </header>
 
@@ -84,13 +110,27 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     <div class="wrap">
       <h2>이런 일 도와드립니다</h2>
       <div class="svc">
+        <div class="item k">
+          <h3>법인·개인사업자 재무상담</h3>
+          <span class="brand">한국재무설계(주)</span>
+          <p>사업 자금과 가계 자금, 은퇴와 승계 준비를 함께 점검합니다.</p>
+          <a href="tel:+821020885383" data-ev="card_call">전화로 상담 문의 →</a>
+        </div>
         <div class="item">
+          <h3>AI Coaching</h3>
+          <span class="brand">무료 2시간 · 운영 SynItArt</span>
+          <p>매주 반복되는 일 하나를 골라, 우리 회사 1호 AI Agent로 만들어 드립니다.</p>
+          <p class="fine">업무 자동화 교육이며, 보험·금융 상품을 권유하지 않습니다.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSezdENyZWIfTjuFw0bzL9Mi_1FV6rkex1HXKddBg0VblZMlVg/viewform" rel="noopener" data-ev="card_coach_apply">신청하기 (2분) →</a><br>
+          <a href="https://synitart.com/coach/?src=card" rel="noopener" data-ev="card_coach">시간표와 비용 보기 →</a>
+        </div>
+        <div class="item f">
           <h3>상속·증여</h3>
           <span class="brand">HeirWise™</span>
           <p>가족 재산, 미리 준비하고 끝까지 정리합니다. 부의의전까지 한 사람이 함께 봅니다.</p>
           <a href="/check/?src=card" data-ev="card_check">우리 집 준비도 진단 (1분) →</a>
         </div>
-        <div class="item">
+        <div class="item f">
           <h3>받지 못한 돈</h3>
           <span class="brand">내돈내가</span>
           <p>판결·지급명령처럼 집행권원이 있는데도 받지 못한 돈, 채권자 본인이 직접 회수 절차를 밟도록 돕습니다.</p>
@@ -103,12 +143,26 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
   <section>
     <div class="wrap">
-      <h2>자격</h2>
+      <h2>최근 활동</h2>
+      <ul class="news">
+        <li><b>2026.12</b><span>재무설계사 대상 AI Agent 코칭 진행·운영</span></li>
+        <li><b>2026.11</b><span>금융그룹 부서장 대상 AI Agent 과정 실습 코치</span></li>
+        <li><b>2026.11</b><span>AI PM 과정 수료 (AI·데이터 교육 누적 3,951시간)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>자격·경력</h2>
       <ul class="chips">
-        <li>AFPK</li>
+        <li>AFPK® 자격인증자</li>
+        <li>상속법 전문과정 수료 (2026)</li>
+        <li>법무법인 사무장 8년</li>
+        <li>외감기업 법무팀장 8년</li>
         <li>법학 전공</li>
       </ul>
-      <a class="bridge" href="https://www.synitart.com/syn/" data-ev="card_bridge"><span>안전·스마트팜·선박·사건업무 도구는 SynItArt</span><span aria-hidden="true">→</span></a>
+      <a class="bridge f" href="https://www.synitart.com/syn/" data-ev="card_bridge"><span>안전·스마트팜·선박·사건업무 도구는 SynItArt</span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -116,7 +170,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     <div class="wrap">
       <h2>사무소</h2>
       <ul class="offices">
-        <li><b>안산</b><span>경기 안산시 단원구 정왕천동로30번길 2 (성곡동, 4바 858호 2층)</span><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EC%A0%95%EC%99%95%EC%B2%9C%EB%8F%99%EB%A1%9C30%EB%B2%88%EA%B8%B8%202" rel="noopener">지도</a></li>
+        <li class="f"><b>안산</b><span>경기 안산시 단원구 정왕천동로30번길 2 (성곡동, 4바 858호 2층)</span><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EC%A0%95%EC%99%95%EC%B2%9C%EB%8F%99%EB%A1%9C30%EB%B2%88%EA%B8%B8%202" rel="noopener">지도</a></li>
         <li><b>서울</b><span>서울 강남구 논현로106길 6 봉산빌딩 4층</span><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C106%EA%B8%B8%206" rel="noopener">지도</a></li>
       </ul>
     </div>
@@ -125,10 +179,11 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <footer>
   <div class="wrap">
-    SynItArt | 대표 Syn Dae Sik · www.finitart.com · itart@finitart.com · 010-2088-5383<br>
+    <span class="k">이 명함 페이지는 신대식이 직접 운영합니다.<br></span>SynItArt | 대표 신대식 · www.finitart.com · <a href="mailto:syn@synitart.com" data-ev="card_mail">syn@synitart.com</a> · <a href="tel:+821020885383" data-ev="card_call">010-2088-5383</a><br>
     <a href="/privacy.html">개인정보처리방침</a>
   </div>
 </footer>
+<script>if(document.documentElement.classList.contains('kfp')){document.title='신대식 · 한국재무설계(주)';var s=document.getElementById('save');s.href='syn-dae-sik-kfp.vcf';s.download='Syn-Dae-Sik-KFP.vcf'}</script>
 
 <script>
 (function(){
@@ -142,6 +197,17 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   });
 })();
 </script>
-<script src="/heirwise-common.js" defer></script>
+<script>
+(function(){
+  var d=document,s=d.createElement('script');
+  if(!d.documentElement.classList.contains('kfp')){ s.src='/heirwise-common.js'; d.body.appendChild(s); return; }
+  // 한국재무설계 명함: HeirWise 공통 메뉴 없이 방문 집계만
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+  var c={page_title:'명함페이지 한국재무설계'};
+  try{ if(localStorage.getItem('hw_internal')==='1') c.traffic_type='internal'; }catch(e){}
+  gtag('js',new Date()); gtag('config','G-7KFP0RMD2Z',c);
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-7KFP0RMD2Z'; d.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
