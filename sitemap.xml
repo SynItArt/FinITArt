@@ -567,4 +567,12 @@
     <loc>https://finitart.com/all.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
+
+  <url>
+    <loc>https://finitart.com/blog/debt-passes-to-next-heirs.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

@@ -66,7 +66,7 @@
       title: "부모님 돌아가신 직후 해야 할 일 7가지 (기한 순서대로)",
       url: "/blog/after-death-checklist.html",
       next: null, /* 허브 글: 다음 글 대신 진단 입구로 */
-      related: ["renunciation-3months", "inheritance-tax-6months", "gift-marriage-deduction", "one-stop-inheritance-search", "deposit-withdrawal-acceptance", "qualified-acceptance-procedure"],
+      related: ["renunciation-3months", "inheritance-tax-6months", "gift-marriage-deduction", "one-stop-inheritance-search", "deposit-withdrawal-acceptance", "qualified-acceptance-procedure", "debt-passes-to-next-heirs"],
       cta: { label: "인생 변곡점 지도 바로가기", url: "/lifemap/?src=blog-checklist" }
     },
     {
@@ -95,6 +95,15 @@
       next: "after-death-checklist",
       related: ["one-stop-inheritance-search", "deposit-withdrawal-acceptance", "after-death-checklist"],
       cta: { label: "상속채무 진단 바로가기", url: "/inheritdebt.html?src=blog-limited" }
+    },
+    {
+      slug: "debt-passes-to-next-heirs",
+      no: 8,
+      title: "자녀가 모두 상속포기하면 빚은 누구에게 — 손자녀·형제로 이어지는 연쇄 포기",
+      url: "/blog/debt-passes-to-next-heirs.html",
+      next: "after-death-checklist",
+      related: ["deposit-withdrawal-acceptance", "qualified-acceptance-procedure", "after-death-checklist"],
+      cta: { label: "상속채무 진단 바로가기", url: "/inheritdebt.html?src=blog-nextheir" }
     }
     /* @@SERIES-END@@ 자동 발행 스크립트(_automation/blog_publish.py)가 이 줄 앞에 글을 추가합니다 */
   ];

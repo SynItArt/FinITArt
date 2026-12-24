@@ -95,7 +95,7 @@
     {
       "order": 8,
       "slug": "debt-passes-to-next-heirs",
-      "status": "pending",
+      "status": "review",
       "cluster": "기한",
       "topic": "자녀가 다 포기했더니 손자·형제에게 빚이 — 후순위 상속인 연쇄 포기",
       "keywords": [
@@ -107,7 +107,8 @@
       "cta": {
         "label": "상속채무 진단 바로가기",
         "url": "/inheritdebt.html?src=blog-nextheir"
-      }
+      },
+      "title": "자녀가 모두 상속포기하면 빚은 누구에게 — 손자녀·형제로 이어지는 연쇄 포기"
     },
     {
       "order": 9,
