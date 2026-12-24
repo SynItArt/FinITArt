@@ -404,7 +404,8 @@ footer.foot p{margin:4px 0}
     track("calc_complete", { tool: "홈기한", debt: debt, biz: biz });
   });
   $("qDate").max = iso(today());
-  d.querySelectorAll("#qform input").forEach(function (el) { el.addEventListener("change", function () { track("calc_start", { tool: "홈기한" }); }, { once: true }); });
+  var qStarted = false;
+  d.querySelectorAll("#qform input").forEach(function (el) { el.addEventListener("change", function () { if (qStarted) return; qStarted = true; track("calc_start", { tool: "홈기한" }); }); });
 
   /* 공유 · 인쇄 */
   $("bShare").addEventListener("click", function () {
@@ -445,13 +446,14 @@ footer.foot p{margin:4px 0}
   var CONTACT = null;
   function base(extra) {
     var p = {
-      type: "lead", tool: "기한알림", axis: "post",
+      type: "lead", tool: "기한알림", source: "home1p", axis: "post",
       name: "", phone: CONTACT.phone || "", email: CONTACT.email || "",
       result: S.rows.map(function (r) { return r.t + " " + iso(r.due); }).join(" | "),
       inputs: { baseDate: iso(S.date), debt: S.debt, biz: S.biz, via: CONTACT.via,
                 deadlines: S.rows.map(function (r) { return { label: r.t, due: iso(r.due), remind: iso(new Date(r.due - 7 * 864e5)) }; }) },
       lawAsOf: (window.HW_CONFIG && window.HW_CONFIG.LAW && window.HW_CONFIG.LAW.asOf) || "",
-      consent: { item: "기한 안내(필수)", at: new Date().toISOString(), text: "home1p-v1" },
+      consent: true,
+      consentDetail: { item: "기한 안내(필수)", at: new Date().toISOString(), text: "home1p-v1" },
       page: location.href, referrer: d.referrer || "", ts: new Date().toISOString()
     };
     if (extra) for (var k in extra) p.inputs[k] = extra[k];
