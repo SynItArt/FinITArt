@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/img/brand/heirwise-symbol.svg">
-<!-- hw-pwa --><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1B3A6B"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="HeirWise">
+<!-- hw-pwa --><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0B1A16"><link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="HeirWise">
 <script>try{var t=localStorage.getItem("hw-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <!-- ═══════════════════════════════════════════════════════════
      HeirWise — finitart.com  index.html  v4.0 (1페이지 기한 흐름, 2026-12-18)
@@ -105,35 +105,38 @@
 }
 </script>
 <style>
-:root{--bg:#0B1A16;--panel:#13261F;--line:#2F4A40;--ink:#F5F7FA;--sub:#B9C8C2;--amber:#E9C46A;--blue:#8FB4FF;--red:#FF9C8A}
+/* warm 테마 (SynItArt 디자인 시스템 v2, 2026-12-25) — --fill 은 면 전용, 글자 강조는 --amber. 진녹은 머리띠에만 */
+:root{--bg:#FFFBF2;--panel:#FFFFFF;--line:#E8DCC8;--edge:#AF8A61;--ink:#2A2118;--sub:#5C4A3A;--amber:#6B4E00;--fill:#FFD98A;--pick:#FFF3D6;--sun:#FFD166;--red:#991B1B;--shadow:0 2px 8px rgba(122,62,0,.08)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
 a{color:var(--amber)}a:hover{color:var(--ink)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.logo{font-size:18px;font-weight:900;text-decoration:none;color:var(--ink)}
+header.top{--ink:#F5F7FA;--sub:#B9C8C2;--amber:#E9C46A;--blue:#8FB4FF;background:#0B1A16;color:var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--amber);border-radius:999px;color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}
+.tel:hover{background:#13261F}
+.logo{display:inline-flex;align-items:center;min-height:44px;white-space:pre;font-size:18px;font-weight:900;text-decoration:none;color:var(--ink)}
 .logo .s{color:var(--sub);font-weight:700}.logo .h{color:var(--blue)}.logo .w{color:var(--amber)}.logo sup{color:var(--sub);font-size:12px}
-main{padding:24px 0 40px}
+main.wrap{padding-top:24px;padding-bottom:40px}
 h1{margin:0;font-size:34px;line-height:1.25;font-weight:900}
 .lede{margin:12px 0 0;font-size:18px;color:var(--sub)}
 h2{margin:0;font-size:22px;line-height:1.4;font-weight:700}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 16px;margin-top:24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px 16px;margin-top:24px}
 ol.three{margin:16px 0 0;padding:0;list-style:none}
 ol.three li+li{border-top:1px solid var(--line)}
 ol.three a{display:flex;align-items:center;gap:12px;min-height:64px;text-decoration:none;color:var(--ink)}
 .num{flex:0 0 32px;height:32px;border-radius:999px;border:2px solid var(--amber);color:var(--amber);font-weight:900;display:flex;align-items:center;justify-content:center}
 .grow{flex:1;line-height:1.45}.grow small{display:block;color:var(--sub);font-size:16px}
 .chev{color:var(--amber);font-size:22px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:12px;border:0;font:inherit;font-size:20px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:24px}
-.btn-main{background:var(--amber);color:var(--bg)}.btn-main:hover{color:var(--bg);filter:brightness(1.05)}
-.btn-line{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:18px;font-weight:700;min-height:52px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;border:0;font:inherit;font-size:20px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:24px}
+.btn-main{background:var(--fill);color:var(--ink);transition:box-shadow .15s ease-out}.btn-main:hover{color:var(--ink);box-shadow:0 0 0 4px rgba(107,78,0,.3)}
+.btn-line{background:transparent;border:1px solid var(--edge);color:var(--ink);font-size:18px;font-weight:700;min-height:52px;margin-top:12px}
 .other{margin-top:40px}
-.other a.row{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;margin-top:8px}
+.other a.row{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;margin-top:8px}
 .other a.row span{color:var(--amber)}
-.more{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:17px}
+.more{display:flex;gap:0 16px;flex-wrap:wrap;margin-top:24px;font-size:17px}.more a{display:inline-flex;align-items:center;min-height:44px}
 details.basis{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}
 details.basis summary{cursor:pointer;color:var(--sub);min-height:44px;display:flex;align-items:center}
 details.basis dl{margin:8px 0 0}details.basis dt{font-weight:700;margin-top:14px}details.basis dd{margin:4px 0 0;color:var(--sub);font-size:16px}
@@ -144,34 +147,47 @@ details.basis dl{margin:8px 0 0}details.basis dt{font-weight:700;margin-top:14px
 fieldset{border:0;margin:24px 0 0;padding:0}
 legend{font-size:22px;font-weight:700;line-height:1.4;padding:0;margin-bottom:12px}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opts label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opts label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;cursor:pointer}
 .opts input{width:22px;height:22px;accent-color:var(--amber)}
-.opts label:has(input:checked){border-color:var(--amber);background:#1A2F27}
-input[type=date],input[type=tel],input[type=email]{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--line);background:#0F211B;color:var(--ink);font:inherit;font-size:20px;padding:0 14px;color-scheme:dark}
+.opts label:has(input:checked){border-color:var(--amber);background:var(--pick)}
+input[type=date],input[type=tel],input[type=email]{width:100%;min-height:56px;border-radius:16px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font:inherit;font-size:20px;padding:0 14px;color-scheme:light}
 .msg{min-height:28px;margin-top:12px;color:var(--sub);font-size:16px}.msg.err{color:var(--red)}
 .todo{list-style:none;margin:16px 0 0;padding:0}
-.todo li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:8px;background:var(--panel)}
+.todo li{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;background:var(--panel)}
 .todo li.urgent{border-color:var(--amber)}
 .todo .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .todo b{font-size:19px}.todo .dd{font-weight:900;color:var(--amber);white-space:nowrap}.todo .late{color:var(--red)}
 .todo .d{display:block;color:var(--sub);font-size:16px;margin-top:4px}
-.todo .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--amber);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.todo .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--ink);background:var(--fill);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pair .btn-line{margin-top:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;background:var(--panel);border:1px solid var(--edge);border-radius:999px;cursor:pointer}
 .chips input{width:20px;height:20px;accent-color:var(--amber)}
-.chips label:has(input:checked){border-color:var(--amber);background:#1A2F27}
+.chips label:has(input:checked){border-color:var(--amber);background:var(--pick)}
 .agree{display:flex;gap:12px;align-items:flex-start;margin-top:20px}
 .agree input{width:24px;height:24px;margin-top:3px;accent-color:var(--amber);flex:0 0 auto}
 .notice{font-size:15px;color:var(--sub);margin:8px 0 0 36px}
 .check{width:64px;height:64px;border-radius:999px;border:3px solid var(--amber);display:flex;align-items:center;justify-content:center;margin:8px 0 16px}
 footer.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub);font-size:15px}
 footer.foot p{margin:4px 0}
+/* 첫 화면 장면: 해 뜨는 쪽으로 난 낮 차선 (첫 화면에만) */
+.scene{position:relative;height:120px;margin:20px -16px 0;overflow:hidden}
+.scene i{position:absolute;display:block}
+.scene .sun{left:50%;top:12px;width:72px;height:36px;margin-left:-36px;border-radius:72px 72px 0 0;background:var(--fill)}
+.scene .band{left:0;right:0;top:48px;height:16px;background:var(--sun);opacity:.4}
+.scene .road{left:0;right:0;top:48px;bottom:0;overflow:hidden;perspective:120px;perspective-origin:50% 0}
+.scene .road i{left:50%;bottom:0;width:200px;height:1200px;margin-left:-100px;transform-origin:50% 100%;transform:rotateX(80deg)}
+.scene .road i::before{content:"";position:absolute;left:0;right:0;top:-160px;bottom:0;background:repeating-linear-gradient(to bottom,var(--edge) 0 80px,transparent 80px 160px) 0 0/12px 100% no-repeat,repeating-linear-gradient(to bottom,var(--edge) 0 80px,transparent 80px 160px) 100% 0/12px 100% no-repeat;animation:lane 6s linear infinite}
+@media (min-width:592px){.scene .band{border-radius:999px}}
+@keyframes lane{to{transform:translateY(160px)}}
+html[data-motion="off"] .scene .road i::before{animation:none}
+.motion{min-height:44px;padding:0;border:0;background:none;color:var(--sub);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.scene .road i::before{animation:none}.motion{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media print{
-  :root{--bg:#fff;--panel:#fff;--line:#999;--ink:#000;--sub:#333;--amber:#000}
-  header.top,footer.foot,.no-print,.back,.step{display:none!important}
+  :root{--bg:#fff;--panel:#fff;--line:#999;--ink:#000;--sub:#333;--amber:#000;--edge:#999;--fill:#fff;--shadow:none}
+  header.top,footer.foot,.scene,.no-print,.back,.step{display:none!important}
   .todo li{break-inside:avoid}
 }
 </style>
@@ -179,6 +195,7 @@ footer.foot p{margin:4px 0}
 <body data-tool="홈" data-chat="off" data-season="off" data-announce="off" data-rating="off" data-law="off" data-crumb="off" data-shell="off">
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="SynItArt HeirWise 처음으로"><span class="s">SynItArt · </span><span class="h">Heir</span><span class="w">Wise</span><sup>™</sup></a>
+  <a class="tel" href="tel:01020885383">전화 상담</a>
 </div></header>
 
 <main class="wrap">
@@ -187,6 +204,7 @@ footer.foot p{margin:4px 0}
 <section class="screen" id="s-home" aria-labelledby="h-home">
   <h1 id="h-home">가족이 돌아가셨나요?</h1>
   <p class="lede">놓치면 되돌릴 수 없는 것부터.</p>
+  <div class="scene" aria-hidden="true"><i class="sun"></i><i class="band"></i><i class="road"><i></i></i></div>
 
   <div class="panel">
     <h2 id="h-three">지금 확인할 3가지</h2>
@@ -209,6 +227,7 @@ footer.foot p{margin:4px 0}
   </nav>
 
   <div class="more"><a href="/all.html">도구 모음 ›</a><a href="/syn/">신대식 ›</a></div>
+  <button type="button" class="motion" id="bMotion" aria-pressed="false">배경 움직임 끄기</button>
 </section>
 
 <!-- ② 질문 3개 -->
@@ -288,7 +307,7 @@ footer.foot p{margin:4px 0}
 <!-- ⑤ 완료 = 상담 기초자료(선택) -->
 <section class="screen" id="s-done" aria-labelledby="h-done" hidden>
   <button type="button" class="back" data-go="s-home">← 처음으로</button>
-  <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+  <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6B4E00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
   <h1 id="h-done" style="font-size:30px">신청 완료</h1>
   <p class="lede" id="dNext"></p>
   <form id="dform">
@@ -487,6 +506,15 @@ footer.foot p{margin:4px 0}
     track("book_request", { tool: "기한알림" });
     sendLead(p, function () { m.textContent = "상담 요청을 받았습니다. 고르신 시간에 연락드립니다."; }, function (t) { btn.disabled = false; m.className = "msg err"; m.textContent = t; });
   });
+
+  /* 배경 움직임 끄기 (WCAG 2.2.2) — 고른 값은 이 브라우저에 기억 */
+  (function () {
+    var b = $("bMotion"), root = d.documentElement, off = false;
+    try { off = localStorage.getItem("hw_motion") === "off"; } catch (e) {}
+    function apply() { if (off) root.setAttribute("data-motion", "off"); else root.removeAttribute("data-motion"); b.setAttribute("aria-pressed", String(off)); }
+    b.addEventListener("click", function () { off = !off; apply(); try { localStorage.setItem("hw_motion", off ? "off" : "on"); } catch (e) {} });
+    apply();
+  })();
 
   var h0 = location.hash.slice(1); if (h0 === "q") show("s-q", false);
   track("calc_view", { tool: "홈기한" });
