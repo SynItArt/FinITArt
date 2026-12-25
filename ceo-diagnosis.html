@@ -442,6 +442,7 @@ var LIMIT_UNSEC = 100000;    // 개인회생 무담보 10억 (만원)
 var LIMIT_SEC   = 150000;    // 담보부 15억
 var SIMPLE_CORP = 500000;    // 간이회생 부채한도 50억
 var STD_DED     = 50000;     // 일괄공제 5억
+var BASIC_DED   = 20000;     // 기초공제 2억 (상증법 §18)
 var SPOUSE_MIN  = 50000;     // 배우자상속공제 최소 5억
 var SPOUSE_MAX  = 300000;    // 최대 30억
 
@@ -603,7 +604,8 @@ $('calcBtn').addEventListener('click', function(){
   } else {
     var heirs = (hasSp?1:0) + childN;
     var taxable = Math.max(0, net);
-    var ded = STD_DED;
+    var spouseOnly = hasSp && childN===0;   // 배우자 단독 상속: 일괄공제 배제(상증법 §21②)
+    var ded = spouseOnly ? BASIC_DED : STD_DED;
     if(hasSp){
       // 배우자상속공제 한도는 채무를 뺀 뒤의 상속재산을 기준으로 봅니다.
       // 채무 차감 전 금액으로 잡으면 공제가 과대해져 세금이 실제보다 작게 나옵니다.
@@ -616,7 +618,7 @@ $('calcBtn').addEventListener('click', function(){
 
     H.push('<div class="kv">'+
       '<div class="k">과세가액 (개략)</div><div class="v">'+won(taxable)+'</div>'+
-      '<div class="k">공제 (일괄'+(hasSp?' + 배우자':'')+')</div><div class="v">− '+won(ded)+'</div>'+
+      '<div class="k">공제 ('+(spouseOnly?'기초':'일괄')+(hasSp?' + 배우자':'')+')</div><div class="v">− '+won(ded)+'</div>'+
       '<div class="k tot"><b>과세표준</b></div><div class="v tot">'+won(base)+'</div>'+
       '<div class="k tot"><b>예상 상속세</b></div><div class="v tot" style="color:'+(tax>0?'var(--crimson)':'var(--teal)')+'">'+won(tax)+'</div>'+
       '</div>');
