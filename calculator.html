@@ -408,18 +408,36 @@ function progressiveTax(base){
   return Math.round(t);
 }
 
-function calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregiftTaxInput){
+/* ── 금융재산 상속공제 (상증법 제22조 제1항) ──
+   2천만원 이하: 전액 / 2천만원 초과: 20%와 2천만원 중 큰 금액 / 최대 2억원 */
+function financeDeduction(net){
+  if(net<=0)return 0;
+  if(net<=2000)return net;
+  return Math.min(Math.max(Math.round(net*0.2),2000),20000);
+}
+/* ── 기초·인적공제와 일괄공제 (상증법 제18조·제20조·제21조) ──
+   (기초 2억 + 자녀 1명당 5천만)과 5억 중 큰 금액.
+   배우자가 단독으로 상속받으면 일괄공제 5억을 쓸 수 없습니다(제21조 제2항). */
+function basicDeduction(hasSp,children){
+  const personal=20000+children*5000;
+  return (hasSp&&children===0)?personal:Math.max(personal,50000);
+}
+
+function calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregiftTaxInput,children){
   const gross=assets+pregift;
   const funD=Math.min(funeral,1500);
   const debtD=debt+funD;
   const taxable=Math.max(0,gross-debtD);
-  const std=50000;
+  const std=basicDeduction(hasSp,children);
+  const spouseOnly=!!hasSp&&children===0;
   let spD=0;
   if(hasSp){spD=Math.min(Math.max(spShare,50000),300000);spD=Math.max(spD,50000);}
   const netFin=Math.max(0,finance-findebt);
-  let finD=0;
-  if(netFin>2000)finD=Math.min(Math.round(netFin*0.2),20000);
-  const totD=std+spD+finD;
+  const finD=financeDeduction(netFin);
+  // 공제 적용 한도 (상증법 제24조 제3호): 과세가액이 5억을 넘으면 가산한 증여재산(증여재산공제 뺀 금액)만큼 한도가 줄어듭니다
+  const dedLimit=taxable>50000?Math.max(0,taxable-Math.max(0,pregift-5000)):taxable;
+  const totD=Math.min(std+spD+finD,dedLimit);
+  const limited=totD<std+spD+finD&&dedLimit<taxable;
   const base=Math.max(0,taxable-totD);
   let tax=0;
   let rem=base;const bd=[];
@@ -436,7 +454,7 @@ function calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregi
      공제한도 = 상속세 산출세액 × (가산한 증여재산의 과세표준 ÷ 상속세 과세표준)
      ───────────────────────────────────────────────────────── */
   let giftBase=0, giftTax=0, giftEstimated=false, giftLimit=0, giftCredit=0;
-  if(pregift>0){
+  if(pregift>0&&taxable>50000){   // 과세가액 5억 이하는 증여세액공제 없음 (제28조 제1항 단서)
     // 증여재산 과세표준 — 성년 직계비속 1인 증여재산공제 5,000만원 가정
     giftBase=Math.max(0,pregift-5000);
     if(pregiftTaxInput>0){
@@ -450,7 +468,7 @@ function calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregi
   }
   const finalTax=Math.max(0, tax-giftCredit);
 
-  return{gross,debtD,taxable,std,spD,finD,totD,base,
+  return{gross,debtD,taxable,std,spouseOnly,limited,spD,finD,totD,base,
          tax,                                  // 산출세액 (공제 전)
          giftBase,giftTax,giftEstimated,giftLimit,giftCredit,
          finalTax,                             // 실제 낼 세액
@@ -548,9 +566,11 @@ function calc(){
 
   // 상속세
   const hasSp=+document.getElementById('spouse').value;
-  const spShare=hasSp?ls[0]:0;
+  // 배우자공제 한도: (상속재산 − 채무 + 사전증여) × 법정상속분, 실제 받을 수 있는 순재산까지 (상증법 제19조, 시행령 제17조)
+  const netEstate=Math.max(0,assets-debt);
+  const spShare=hasSp?Math.min(Math.max(0,assets-debt+pregift)*heirs[0].w/tW,netEstate):0;
   const pregifttax=+(document.getElementById('pregifttax').value)||0;
-  const tx=calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregifttax);
+  const tx=calcTax(assets,debt,funeral,pregift,finance,findebt,hasSp,spShare,pregifttax,+document.getElementById('ch').value);
   window.LAST_TX=tx;
   const rLbl=['1억 이하 10%','1~5억 20%','5~10억 30%','10~30억 40%','30억 초과 50%'];
 
@@ -562,9 +582,11 @@ function calc(){
     <div class="tx-row"><span>차감 (채무+장례비)</span><span class="tx-val" style="color:var(--err-tx)">-${fm(tx.debtD)}만</span></div>
     <div class="tx-row total"><span>과세가액</span><span class="tx-val">${fm(tx.taxable)}만 <span style="font-size:13px;color:var(--info-tx)">${toKr(tx.taxable)}</span></span></div>
     <div style="height:10px"></div>
-    <div class="tx-row"><span>일괄공제 (기초2억+인적 vs 5억 중 큰 것)</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.std)}만</span></div>
-    ${hasSp?`<div class="tx-row"><span>배우자공제 (5억~30억)</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.spD)}만</span></div>`:''}
-    ${tx.finD>0?`<div class="tx-row"><span>금융재산공제 (순금융 20%, 최대2억)</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.finD)}만</span></div>`:''}
+    <div class="tx-row"><span>${tx.spouseOnly?'기초공제 (배우자 단독 상속 — 일괄공제 5억 제외)':'일괄공제 (기초2억+자녀 vs 5억 중 큰 것)'}</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.std)}만</span></div>
+    ${hasSp?`<div class="tx-row"><span>배우자공제 (5억~30억, 법정상속분만큼 받는 경우)</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.spD)}만</span></div>`:''}
+    ${tx.finD>0?`<div class="tx-row"><span>금융재산공제 (2천만까지 전액, 초과 시 20%·최소 2천만·최대 2억)</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.finD)}만</span></div>`:''}
+    ${tx.spouseOnly?`<div class="tx-row indent"><span>자녀가 없어도 고인의 부모님이 살아 계시면 배우자와 공동상속이 되어 일괄공제 5억이 적용됩니다.</span></div>`:''}
+    ${tx.limited?`<div class="tx-row indent"><span>사전증여가 있어 공제 한도가 줄었습니다 (상증법 §24, 증여재산공제 5,000만원 가정).</span></div>`:''}
     <div class="tx-row total"><span>공제 합계</span><span class="tx-val" style="color:var(--ok-tx)">-${fm(tx.totD)}만 (${toKr(tx.totD)})</span></div>
     <div class="tx-row total"><span>과세표준</span><span class="tx-val">${fm(tx.base)}만 (${toKr(tx.base)})</span></div>
     <div style="height:10px"></div>

@@ -190,7 +190,7 @@ header.hd .logo-mark .tm{color:#54CFA8}
   <header class="hd">
     <h1>장애인 신탁·보험 상속설계 계산기</h1>
     <p>장애 자녀에게 세금 없이 얼마를, 어떻게 물려줄 수 있나 — 그리고 <b>내가 없을 때 이 아이의 생활이 얼마나 지속되나</b>까지.</p>
-    <div class="lawbar"><span>상증법 §52의2 (신탁 5억 과세가액 불산입)</span><span>§46 (보험 연 4천만)</span><span>§20 (장애인 상속공제)</span></div>
+    <div class="lawbar"><span>상증법 §52의2 (신탁 <b class="capTxt">5억</b> 과세가액 불산입)</span><span>§46 (보험 연 4천만)</span><span>§20 (장애인 상속공제)</span></div>
   </header>
 
 <!-- v1.9 · 대표 장면 (AI로 만든 이미지 · 이야기 속 가족) -->
@@ -205,7 +205,7 @@ header.hd .logo-mark .tm{color:#54CFA8}
       <div class="field"><label>장애인(자녀) 나이 <span class="hint">(만)</span></label><input type="number" id="age" value="40" min="0" max="100"></div>
       <div class="field"><label>기대여명 <span class="hint">(연 · 통계청 생명표 기준)</span></label><input type="number" id="life" value="45" min="1" max="90"><div class="hint" style="margin-top:5px">예: 40세 약 45년. 정확값은 통계청 생명표.</div></div>
       <div class="field"><label>신탁에 넣을 재산 <span class="hint">(만원)</span></label><input type="number" id="trust" value="50000" min="0" step="1000"></div>
-      <div class="field"><label>이미 증여한 누적 <span class="hint">(만원 · 5억 한도 합산)</span></label><input type="number" id="prior" value="0" min="0" step="1000"></div>
+      <div class="field"><label>이미 증여한 누적 <span class="hint">(만원 · <span class="capTxt">5억</span> 한도 합산)</span></label><input type="number" id="prior" value="0" min="0" step="1000"></div>
       <div class="field"><label>보험 연 수령액 <span class="hint">(장애인 수익자·만원/년)</span></label><input type="number" id="ins" value="0" min="0" step="500"><div class="hint" style="margin-top:5px">장애인을 수익자로 한 보험금·연금. 연 4천만까지 비과세.</div></div>
     </div>
     <h2 style="margin-top:18px">② "내가 없을 때" 생활 지속성</h2>
@@ -219,8 +219,8 @@ header.hd .logo-mark .tm{color:#54CFA8}
 
   <div class="card hidden" id="track1">
     <h2><span class="tag">트랙 ①</span> 과세가액 불산입 신탁 설계</h2>
-    <div class="res-row"><span class="k">증여세 과세가액 불산입 가능액 <span class="hint">(§52의2 · 5억 한도)</span></span><span class="v" id="rExempt">–</span></div>
-    <div class="res-row nb"><span class="k">5억 한도 잔여</span><span class="v vmut" id="rRemain">–</span></div>
+    <div class="res-row"><span class="k">증여세 과세가액 불산입 가능액 <span class="hint">(§52의2 · <span class="capTxt">5억</span> 한도)</span></span><span class="v" id="rExempt">–</span></div>
+    <div class="res-row nb"><span class="k"><span class="capTxt">5억</span> 한도 잔여</span><span class="v vmut" id="rRemain">–</span></div>
     <div class="res-row"><span class="k">이만큼 신탁 시 증여세</span><span class="v" style="color:var(--teal)">0원</span></div>
     <div class="res-row"><span class="k">동일액 일반증여 시 증여세 <span class="hint">(직계 5천만 공제 후)</span></span><span class="v" id="rGiftTax">–</span></div>
     <div class="res-row total"><span class="k">신탁으로 아끼는 증여세</span><span class="v" id="rSave">–</span></div>
@@ -353,6 +353,7 @@ header.hd .logo-mark .tm{color:#54CFA8}
   ['trust','prior','ins','lump'].forEach(function(id){ attachEok(id,false); });
 
   var BR=[[100000000,0.10,0],[500000000,0.20,10000000],[1000000000,0.30,60000000],[3000000000,0.40,160000000],[Infinity,0.50,460000000]];
+  function trustCap(now){ return now.getTime()>=Date.UTC(2026,11,31,15) ? 1000000000 : 500000000; } // 2027-01-01 00:00 KST
   function giftTax(base){ if(base<=0) return 0; for(var i=0;i<BR.length;i++){ if(base<=BR[i][0]) return Math.max(0,base*BR[i][1]-BR[i][2]); } return 0; }
 
   function calc(){
@@ -366,7 +367,9 @@ header.hd .logo-mark .tm{color:#54CFA8}
     var lump=(parseFloat($('lump').value)||0)*M;
 
     // 트랙1 신탁 과세가액 불산입(§52의2)
-    var CAP=500000000;
+    // 한도: 2027-01-01 이후 증여·타익신탁 설정분부터 10억 (법률 제22150호, 2026-12-22 공포, 부칙 제7조 — 그전 증여분도 합산). 그전은 5억
+    var CAP=trustCap(new Date());
+    document.querySelectorAll('.capTxt').forEach(function(e){ e.textContent=(CAP/100000000)+'억'; });
     var remainCap=Math.max(0, CAP - prior);
     var exempt=Math.min(trust, remainCap);
     var giftIfNormal=giftTax(Math.max(0, exempt - 50000000)); // 직계 5천만 공제 가정

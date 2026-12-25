@@ -379,7 +379,8 @@ header.hd .logo-mark .tm{color:#54CFA8}
     var lumpsum=500000000;
     var disabD=disabYears*10000000;                 // 장애인공제 1천만/연
     var personal=200000000 + kids*50000000 + disabD; // 기초2억+자녀+장애인
-    var basicGroup=Math.max(lumpsum, personal);
+    var spouseOnly=!!hasSpouse&&kids===0;           // 배우자 단독 상속: 일괄공제 배제(§21②)
+    var basicGroup=spouseOnly?personal:Math.max(lumpsum, personal);
     var spouseD=hasSpouse?Math.min(Math.max(spouseShare,500000000),3000000000):0;
     var finD=finCredit(fin+ins);
     var totalDeduct=basicGroup+spouseD+finD;
@@ -391,7 +392,7 @@ header.hd .logo-mark .tm{color:#54CFA8}
     $('rDeduct1').textContent='− '+fmtWon(debt+funeralD);
     $('rTaxable').textContent=fmtWon(taxable);
     $('rDeduct2').textContent='− '+fmtWon(totalDeduct);
-    $('rDeductBd').innerHTML='인적·일괄공제 '+fmtWon(basicGroup)+(personal>lumpsum?' (자녀'+(disabD>0?'·장애인':'')+'공제 유리)':' (일괄 5억)')+' · 배우자공제 '+fmtWon(spouseD)+' · 금융재산공제 '+fmtWon(finD)+(disabD>0?(' · ※장애인공제 '+fmtWon(disabD)+' 포함'):'');
+    $('rDeductBd').innerHTML='인적·일괄공제 '+fmtWon(basicGroup)+(spouseOnly?' (배우자 단독 상속 — 일괄공제 제외)':personal>lumpsum?' (자녀'+(disabD>0?'·장애인':'')+'공제 유리)':' (일괄 5억)')+' · 배우자공제 '+fmtWon(spouseD)+' · 금융재산공제 '+fmtWon(finD)+(disabD>0?(' · ※장애인공제 '+fmtWon(disabD)+' 포함'):'');
     $('rBase').textContent=fmtWon(base);
     $('rRate').textContent='· 적용세율 '+(r.rate*100)+'%';
     $('rGrossTax').textContent=fmtWon(r.tax);
