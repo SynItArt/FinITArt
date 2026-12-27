@@ -83,7 +83,7 @@
     { "id": "gift", "name": "부모님께 받는 돈", "url": "/gift/", "for": "20~30대 수증자 — 증여 신고·공제 안내" },
     { "id": "disability", "name": "장애인 신탁", "url": "/disability-trust.html", "for": "장애 가족에게 남길 때 신탁 구조" },
     { "id": "ceo", "name": "안전관리 기업대표", "url": "/ceo-diagnosis.html", "for": "법인 대표의 안전·유고·승계 한 화면 점검" },
-    { "id": "retirement", "name": "노후 진단", "url": "/retirement/index.html", "for": "50~60대 은퇴·연금 정리" },
+    { "id": "retirement", "name": "노후 진단", "url": "/retirement/", "for": "50~60대 은퇴·연금 정리" },
     { "id": "lifemap", "name": "인생 변곡점 지도", "url": "/lifemap/", "for": "나이대별 변곡점과 지금 준비할 것" },
     { "id": "natural-death", "name": "자연사 상속세", "url": "/natural-death.html", "for": "일반 사망 상속세 간이" },
     { "id": "car-accident", "name": "교통사고 보상·상속", "url": "/car-accident.html", "for": "사고 사망 보상금과 상속" },
