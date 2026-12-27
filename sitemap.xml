@@ -273,7 +273,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://finitart.com/retirement/index.html</loc>
+    <loc>https://finitart.com/retirement/</loc>
     <lastmod>2026-09-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -319,13 +319,6 @@
   </url>
 
   <!-- ── 정책 ── -->
-  <url>
-    <loc>https://finitart.com/privacy.html</loc>
-    <lastmod>2026-09-27</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
   <url>
     <loc>https://finitart.com/network/join.html</loc>
     <lastmod>2026-09-21</lastmod>
