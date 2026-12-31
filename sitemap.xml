@@ -560,4 +560,26 @@
     <loc>https://finitart.com/all.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
+
+  <url>
+    <loc>https://finitart.com/blog/debt-passes-to-next-heirs.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://finitart.com/blog/lump-sum-and-spouse-deduction.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://finitart.com/blog/prior-gift-10years.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
