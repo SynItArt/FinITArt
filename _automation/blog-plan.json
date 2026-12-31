@@ -95,7 +95,7 @@
     {
       "order": 8,
       "slug": "debt-passes-to-next-heirs",
-      "status": "review",
+      "status": "published",
       "cluster": "기한",
       "topic": "자녀가 다 포기했더니 손자·형제에게 빚이 — 후순위 상속인 연쇄 포기",
       "keywords": [
@@ -108,12 +108,13 @@
         "label": "상속채무 진단 바로가기",
         "url": "/inheritdebt.html?src=blog-nextheir"
       },
-      "title": "자녀가 모두 상속포기하면 빚은 누구에게 — 손자녀·형제로 이어지는 연쇄 포기"
+      "title": "자녀가 모두 상속포기하면 빚은 누구에게 — 손자녀·형제로 이어지는 연쇄 포기",
+      "published": "2026-12-31"
     },
     {
       "order": 9,
       "slug": "lump-sum-and-spouse-deduction",
-      "status": "review",
+      "status": "published",
       "cluster": "세금",
       "topic": "상속세, 10억까지는 안 낸다는 말의 정확한 뜻 — 일괄공제 5억과 배우자공제",
       "keywords": [
@@ -126,12 +127,13 @@
         "label": "상속세 계산기 바로가기",
         "url": "/calculator.html?src=blog-deduction"
       },
-      "title": "상속세, “10억까지는 안 낸다”는 말의 정확한 뜻 — 일괄공제 5억과 배우자공제"
+      "title": "상속세, “10억까지는 안 낸다”는 말의 정확한 뜻 — 일괄공제 5억과 배우자공제",
+      "published": "2026-12-31"
     },
     {
       "order": 10,
       "slug": "prior-gift-10years",
-      "status": "review",
+      "status": "published",
       "cluster": "세금",
       "topic": "돌아가시기 10년 안에 받은 돈은 다시 상속세로 — 사전증여 합산",
       "keywords": [
@@ -144,7 +146,8 @@
         "label": "상속세 계산기 바로가기",
         "url": "/calculator.html?src=blog-priorgift"
       },
-      "title": "돌아가시기 10년 안에 받은 돈은 다시 상속세로 — 사전증여 합산"
+      "title": "돌아가시기 10년 안에 받은 돈은 다시 상속세로 — 사전증여 합산",
+      "published": "2026-12-31"
     },
     {
       "order": 11,
