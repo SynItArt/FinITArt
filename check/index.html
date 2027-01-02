@@ -206,7 +206,7 @@ legend{font-size:18px;font-weight:800;margin-bottom:10px;padding:0}
     </div>
     <p class="msg" id="share-msg" role="status"></p>
     <div data-hw-lawbase></div>
-    <p class="disc">이 결과는 일반적인 정리이며, 정확한 세액·법률 판단은 세무사·변호사 등 전문가 상담이 필요합니다. 법령: 민법(2026. 3. 17. 시행) · 상속세 및 증여세법 법률 제21065호(2026. 1. 2. 시행) · 국세기본법 현행.</p>
+    <p class="disc">이 결과는 일반적인 정리이며, 정확한 세액·법률 판단은 세무사·변호사 등 전문가 상담이 필요합니다. 법령: 민법(2026. 3. 17. 시행) · 상속세 및 증여세법 법률 제22150호(2027. 1. 1. 시행) · 국세기본법 현행.</p>
   </section>
 
   <!-- 5. 정리 메일 받기 -->
@@ -571,6 +571,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function sendLead(payload, done, fail) {
     var ep = window.HW_CONFIG && window.HW_CONFIG.LEAD_ENDPOINT;
     if (!ep) { fail("지금은 접수가 어렵습니다. itart@finitart.com 으로 보내 주세요."); return; }
+    if (navigator.onLine === false) { fail("인터넷 연결이 끊겨 보내지 못했습니다. 연결을 확인하고 다시 눌러 주세요."); return; }
     try {
       var old = $("_hwCheckSink"); if (old) old.remove();
       var ifr = d.createElement("iframe"); ifr.id = ifr.name = "_hwCheckSink"; ifr.style.display = "none"; d.body.appendChild(ifr);
@@ -580,7 +581,8 @@ document.addEventListener("DOMContentLoaded", function () {
       ifr.addEventListener("load", function () { if (settled) return; settled = true; done(); });
       f.submit();
       setTimeout(function () { try { f.remove(); } catch (e) {} }, 3000);
-      setTimeout(function () { if (!settled) { settled = true; done(); } }, 8000);
+      /* 응답이 없으면 완료로 처리하지 않습니다 */
+      setTimeout(function () { if (!settled) { settled = true; fail("전송 확인이 되지 않았습니다. 아직 접수되지 않았을 수 있으니 다시 누르시거나 itart@finitart.com 또는 ☎ 010-2088-5383 으로 알려 주세요."); } }, 12000);
     } catch (e) { fail("전송에 실패했습니다. itart@finitart.com 으로 보내 주세요."); }
   }
 

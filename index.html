@@ -12,7 +12,7 @@
      이 파일은 직접 고칩니다. tools/home-v2-build.py 를 돌리면 덮어써지므로 쓰지 마십시오(이전 홈 = /all.html).
      리드: HW_CONFIG.LEAD_ENDPOINT · type "lead" · tool "기한알림" / "기한알림_상담"
      가리는 요소 끔: data-chat · data-season · data-announce · data-rating · data-law · data-crumb = off
-     법령 기준일: 상속세 및 증여세법 법률 제21065호(2026.1.2) · 민법(2026.3.17 시행)
+     법령 기준일: 상속세 및 증여세법 법률 제22150호(2027.1.1) · 민법(2026.3.17 시행)
      ═══════════════════════════════════════════════════════════ -->
 <title>가족이 돌아가셨다면, 기한부터 | HeirWise 상속 기한 계산</title>
 <meta name="description" content="돌아가신 날과 질문 두 개로 우리 집 상속 기한을 계산합니다. 상속포기·한정승인 3개월, 상속세 신고 6개월, 안심상속 원스톱 1년. 연락처 없이 결과까지.">
@@ -105,7 +105,7 @@
 }
 </script>
 <style>
-:root{--bg:#0B1A16;--panel:#13261F;--line:#2F4A40;--ink:#F5F7FA;--sub:#B9C8C2;--amber:#E9C46A;--blue:#8FB4FF;--red:#FF9C8A}
+:root{--bg:#0B1A16;--panel:#13261F;--line:#2F4A40;--edge:#6C8C80;--ink:#F5F7FA;--sub:#B9C8C2;--amber:#E9C46A;--blue:#8FB4FF;--red:#FF9C8A}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -129,7 +129,7 @@ ol.three a{display:flex;align-items:center;gap:12px;min-height:64px;text-decorat
 .chev{color:var(--amber);font-size:22px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:12px;border:0;font:inherit;font-size:20px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:24px}
 .btn-main{background:var(--amber);color:var(--bg)}.btn-main:hover{color:var(--bg);filter:brightness(1.05)}
-.btn-line{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:18px;font-weight:700;min-height:52px;margin-top:12px}
+.btn-line{background:transparent;border:1px solid var(--edge);color:var(--ink);font-size:18px;font-weight:700;min-height:52px;margin-top:12px}
 .other{margin-top:40px}
 .other a.row{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;margin-top:8px}
 .other a.row span{color:var(--amber)}
@@ -144,10 +144,10 @@ details.basis dl{margin:8px 0 0}details.basis dt{font-weight:700;margin-top:14px
 fieldset{border:0;margin:24px 0 0;padding:0}
 legend{font-size:22px;font-weight:700;line-height:1.4;padding:0;margin-bottom:12px}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opts label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opts label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--edge);border-radius:12px;cursor:pointer}
 .opts input{width:22px;height:22px;accent-color:var(--amber)}
 .opts label:has(input:checked){border-color:var(--amber);background:#1A2F27}
-input[type=date],input[type=tel],input[type=email]{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--line);background:#0F211B;color:var(--ink);font:inherit;font-size:20px;padding:0 14px;color-scheme:dark}
+input[type=date],input[type=tel],input[type=email]{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--edge);background:#0F211B;color:var(--ink);font:inherit;font-size:20px;padding:0 14px;color-scheme:dark}
 .msg{min-height:28px;margin-top:12px;color:var(--sub);font-size:16px}.msg.err{color:var(--red)}
 .todo{list-style:none;margin:16px 0 0;padding:0}
 .todo li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:8px;background:var(--panel)}
@@ -159,7 +159,7 @@ input[type=date],input[type=tel],input[type=email]{width:100%;min-height:56px;bo
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pair .btn-line{margin-top:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:999px;cursor:pointer}
 .chips input{width:20px;height:20px;accent-color:var(--amber)}
 .chips label:has(input:checked){border-color:var(--amber);background:#1A2F27}
 .agree{display:flex;gap:12px;align-items:flex-start;margin-top:20px}
@@ -170,7 +170,7 @@ footer.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub
 footer.foot p{margin:4px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media print{
-  :root{--bg:#fff;--panel:#fff;--line:#999;--ink:#000;--sub:#333;--amber:#000}
+  :root{--bg:#fff;--panel:#fff;--line:#999;--edge:#767676;--ink:#000;--sub:#333;--amber:#000}
   header.top,footer.foot,.no-print,.back,.step{display:none!important}
   .todo li{break-inside:avoid}
 }
@@ -292,6 +292,7 @@ footer.foot p{margin:4px 0}
   <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
   <h1 id="h-done" style="font-size:30px">신청 완료</h1>
   <p class="lede" id="dNext"></p>
+  <button type="button" class="btn btn-line" id="bCal">내 휴대폰 달력에도 넣기</button>
   <form id="dform">
     <fieldset><legend>재산 <small style="font-weight:400;color:var(--sub)">(여럿 선택)</small></legend>
       <div class="chips"><label><input type="checkbox" name="asset" value="부동산">부동산</label><label><input type="checkbox" name="asset" value="예금">예금</label><label><input type="checkbox" name="asset" value="보험">보험</label><label><input type="checkbox" name="asset" value="빚">빚</label></div>
@@ -315,7 +316,7 @@ footer.foot p{margin:4px 0}
     <dt>안심상속 원스톱서비스 — 1년</dt><dd>사망일이 속한 달의 말일부터 1년 · 행정안전부 안내(2022.7.29. 확대).</dd>
     <dt>상속세 신고 — 6개월</dt><dd>상속이 시작된 날이 속하는 달의 말일부터 6개월 · 상속세 및 증여세법 제67조 제1항.</dd>
     <dt>사망보험금 청구 — 3년</dt><dd>보험금청구권 소멸시효 3년 · 상법 제662조. 기산점은 약관·보험사 확인.</dd>
-    <dt>적용 법령 기준일</dt><dd>상속세 및 증여세법 법률 제21065호(2026.1.2) · 민법(2026.3.17 시행). 일반 안내이며 개별 판단은 전문가 상담이 필요합니다.</dd>
+    <dt>적용 법령 기준일</dt><dd>상속세 및 증여세법 법률 제22150호(2027.1.1) · 민법(2026.3.17 시행). 일반 안내이며 개별 판단은 전문가 상담이 필요합니다.</dd>
   </dl>
 </details>
 
@@ -432,6 +433,7 @@ footer.foot p{margin:4px 0}
   function sendLead(payload, done, fail) {
     var ep = window.HW_CONFIG && window.HW_CONFIG.LEAD_ENDPOINT;
     if (!ep) { fail("지금은 접수가 어렵습니다. itart@finitart.com 으로 보내 주세요."); return; }
+    if (navigator.onLine === false) { fail("인터넷 연결이 끊겨 보내지 못했습니다. 연결을 확인하고 다시 눌러 주세요."); return; }
     try {
       var old = $("_hwHomeSink"); if (old) old.remove();
       var ifr = d.createElement("iframe"); ifr.id = ifr.name = "_hwHomeSink"; ifr.style.display = "none"; d.body.appendChild(ifr);
@@ -441,9 +443,35 @@ footer.foot p{margin:4px 0}
       ifr.addEventListener("load", function () { if (settled) return; settled = true; done(); });
       f.submit();
       setTimeout(function () { try { f.remove(); } catch (e) {} }, 3000);
-      setTimeout(function () { if (!settled) { settled = true; done(); } }, 8000);
+      /* 응답이 없으면 완료로 처리하지 않습니다 */
+      setTimeout(function () { if (!settled) { settled = true; fail("전송 확인이 되지 않았습니다. 아직 접수되지 않았을 수 있으니 다시 누르시거나 itart@finitart.com 또는 ☎ 010-2088-5383 으로 알려 주세요."); } }, 12000);
     } catch (e) { fail("전송에 실패했습니다. itart@finitart.com 으로 보내 주세요."); }
   }
+  /* 완료 안내 — 7일 이하로 남은 기한은 「일주일 전 알림」을 약속하지 않습니다 */
+  function doneText() {
+    var left = S.rows.filter(function (r) { return dleft(r.due) >= 0; }), now = left.filter(function (r) { return dleft(r.due) <= 7; }), later = left.filter(function (r) { return dleft(r.due) > 7; })[0], out = [];
+    now.forEach(function (r) { var n = dleft(r.due); out.push(r.t + " — " + (n ? n + "일 남음" : "오늘까지") + ". 알림을 기다리지 말고 지금 확인해 주세요."); });
+    if (later) out.push(later.t + " " + fmt(later.due) + " — 일주일 전 연락드립니다.");
+    $("dNext").textContent = out.join(" ") || "알림을 보낼 남은 기한이 없습니다. 상담으로 이어 드립니다.";
+    $("bCal").hidden = !left.length;
+  }
+  /* 휴대폰 달력에 넣기 — 연락과 별개로 본인 휴대폰이 7일 전·하루 전에 알립니다 */
+  function icsText() {
+    function z(dt) { return iso(dt).replace(/-/g, ""); }
+    var st = new Date().toISOString().replace(/[-:]|\.\d+/g, ""), L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//finitart.com//home1p//KO"];
+    S.rows.filter(function (r) { return dleft(r.due) >= 0; }).forEach(function (r) {
+      L.push("BEGIN:VEVENT", "UID:" + r.k + "-" + z(r.due) + "@finitart.com", "DTSTAMP:" + st, "DTSTART;VALUE=DATE:" + z(r.due),
+        "DTEND;VALUE=DATE:" + z(mk(r.due.getFullYear(), r.due.getMonth(), r.due.getDate() + 1)), "SUMMARY:" + r.t + " 기한",
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + r.t, "TRIGGER:-P7D", "END:VALARM",
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + r.t, "TRIGGER:-P1D", "END:VALARM", "END:VEVENT");
+    });
+    return L.concat("END:VCALENDAR", "").join("\r\n");
+  }
+  $("bCal").addEventListener("click", function () {
+    var u = URL.createObjectURL(new Blob([icsText()], { type: "text/calendar;charset=utf-8" })), a = d.createElement("a");
+    a.href = u; a.download = "상속기한.ics"; d.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000); track("ics_download", { tool: "홈기한" });
+  });
   var CONTACT = null;
   function base(extra) {
     var p = {
@@ -472,9 +500,8 @@ footer.foot p{margin:4px 0}
     btn.disabled = true; m.className = "msg"; m.textContent = "보내는 중…";
     track("lead_submit", { tool: "기한알림", via: via });
     sendLead(base(), function () {
-      var next = S.rows.filter(function (r) { return dleft(r.due) >= 0; })[0];
-      $("dNext").textContent = next ? next.t + " " + fmt(next.due) + " — 일주일 전 알림" : "알림을 보낼 남은 기한이 없습니다. 상담으로 이어 드립니다.";
-      show("s-done");
+      m.textContent = ""; btn.disabled = false;
+      doneText(); show("s-done");
     }, function (t) { btn.disabled = false; fail(t); });
   });
 

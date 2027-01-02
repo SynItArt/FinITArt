@@ -174,7 +174,7 @@ footer .lawdate{font-weight:700;color:var(--f-ink);background:var(--f-amber);bor
   <h1>이름 없이 물어보셔도 됩니다</h1>
   <p>상황을 정리하고, 걸려 있는 날짜와 맞는 도구를 안내합니다. 더 자세한 건 그 자리에서 바로 상담으로 이어집니다.</p>
   <div class="chips" aria-label="안내">
-    <span class="chip law">적용 법령 기준일 <span id="lawAsOf">2026.09.07</span></span>
+    <span class="chip law">적용 법령 기준일 <span id="lawAsOf">2027.01.03</span></span>
     <span class="chip">법률·세무 판단이 아닌 정리·안내</span>
     <span class="chip">가족 실명·주민번호는 적지 마세요</span>
   </div>
@@ -236,7 +236,7 @@ footer .lawdate{font-weight:700;color:var(--f-ink);background:var(--f-amber);bor
       </div>
     </div>
     <div class="disclaimer">
-      <span class="lawdate">적용 법령 기준일 — 상속세 및 증여세법 법률 제21065호(2026.1.2 시행) · 민법(2026.3.17 시행)</span>
+      <span class="lawdate">적용 법령 기준일 — 상속세 및 증여세법 법률 제22150호(2027.1.1 시행) · 민법(2026.3.17 시행)</span>
       <p style="margin:0">이 대화는 상황 정리와 안내이며 법률·세무 판단이 아닙니다. 정확한 세액은 세무전문가, 법률 판단은 변호사의 상담이 필요합니다.</p>
       <p style="margin:12px 0 0">© 2026 FinitArt (SynItArt 그룹) · HeirWise_Syn Dae Sik (申大湜). 모든 권리 보유.</p>
     </div>
@@ -248,7 +248,7 @@ footer .lawdate{font-weight:700;color:var(--f-ink);background:var(--f-amber);bor
   "use strict";
   /* ▼ 배포 전: Apps Script 「HeirWise Chat」 웹앱 URL 로 교체 (lead 엔드포인트와 다른 별도 배포) */
   var CHAT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxdXFvPpIrMkmLMRXa3kpq2gRUjh2zWtBbJvBWOhnc5Fa6mVaz3UdbBI3R2wF0BhFlhEw/exec";
-  var LAW_ASOF = "2026.09.07";
+  var LAW_ASOF = "2027.01.03";
   var TURN_CAP = 8, LEAD_CARD_MAX = 2, TIMEOUT_MS = 20000;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -321,7 +321,7 @@ footer .lawdate{font-weight:700;color:var(--f-ink);background:var(--f-amber);bor
 
   /* 턴 0 */
   function turn0() {
-    add("bot", "안녕하세요. 이 대화는 상황 정리와 안내이며 법률·세무 판단이 아닙니다. 이름이나 가족 실명은 적지 않으셔도 됩니다.\n\n어느 쪽에 가까우신가요?");
+    add("bot", "안녕하세요. 사람이 아니라 AI(인공지능)가 답하는 안내 창입니다. 틀릴 수 있으니 중요한 결정은 꼭 확인해 주세요.\n\n이 대화는 상황 정리와 안내이며 법률·세무 판단이 아닙니다. 이름이나 가족 실명은 적지 않으셔도 됩니다.\n\n어느 쪽에 가까우신가요?");
     opts.innerHTML = "";
     var i = 0;
     Object.keys(TREE).forEach(function (k) {
