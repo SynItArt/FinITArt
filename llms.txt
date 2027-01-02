@@ -108,6 +108,7 @@ AFPK® 자격인증자(한국재무설계협회 IFPK, 舊 한국FPSB) / 산업�
 - [교통사고 보상 계산](https://finitart.com/car-accident.html): 일실수입·위자료 등 개략 산정.
 - [산재 보상 계산](https://finitart.com/industrial-accident.html): 산재보험 급여와 별도 청구 가능 범위.
 - [화재 사고 보상](https://finitart.com/fire-accident.html): 실화책임법과 보험 구조 기준 보상 범위.
+- [후견 갈림길 안내](https://finitart.com/guardianship.html): 질문 3개로 임의후견·특정후견·한정후견·성년후견 가운데 먼저 살펴볼 길과 공공후견 창구 안내. 연락처 수집 없음.
 - [장애인신탁 안내](https://finitart.com/disability-trust.html): 장애 자녀 재산 이전 구조.
 - [유류분 — 청구와 방어](https://finitart.com/insurance-two-faces.html): 받는 쪽과 지키는 쪽 양방향 시나리오.
 - [노후자금 진단](https://finitart.com/retirement/): 사전증여 전 노후자금 잔존 여부 확인.
