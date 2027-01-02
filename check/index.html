@@ -579,8 +579,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var i = d.createElement("input"); i.type = "hidden"; i.name = "data"; i.value = JSON.stringify(payload); f.appendChild(i); d.body.appendChild(f);
       var settled = false;
       ifr.addEventListener("load", function () { if (settled) return; settled = true; done(); });
-      f.submit();
-      setTimeout(function () { try { f.remove(); } catch (e) {} }, 3000);
+      /* 연결이 막히면 오류 화면도 「불러옴」으로 잡히므로, 접수 주소가 열리는지 먼저 확인하고 보냅니다 */
+      var go = function () { if (settled) return; f.submit(); setTimeout(function () { try { f.remove(); } catch (e) {} }, 3000); };
+      if (window.fetch) fetch(ep, { mode: "no-cors", cache: "no-store" }).then(go, function () { if (settled) return; settled = true; f.remove(); fail("접수 서버에 연결하지 못해 보내지 못했습니다. 다시 누르시거나 itart@finitart.com 또는 ☎ 010-2088-5383 으로 알려 주세요."); });
+      else go();
       /* 응답이 없으면 완료로 처리하지 않습니다 */
       setTimeout(function () { if (!settled) { settled = true; fail("전송 확인이 되지 않았습니다. 아직 접수되지 않았을 수 있으니 다시 누르시거나 itart@finitart.com 또는 ☎ 010-2088-5383 으로 알려 주세요."); } }, 12000);
     } catch (e) { fail("전송에 실패했습니다. itart@finitart.com 으로 보내 주세요."); }
